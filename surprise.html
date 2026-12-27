@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>เค้ารักสายใหมที่สุดเลยย ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: "Mali", "Comic Sans MS", "Leelawadee UI", Tahoma, sans-serif;
+      color: #593642;
+      background: #fff2f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 14% 15%, #ffe0e8 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #ffdce3 0, transparent 35%),
+        linear-gradient(145deg, #fff8f4, #fff0f3 54%, #fff8f1);
+    }
+
+    main {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 26px 18px;
+      isolation: isolate;
+    }
+
+    main::before,
+    main::after {
+      position: absolute;
+      z-index: -1;
+      width: min(75vw, 440px);
+      aspect-ratio: 1;
+      border: 1px solid rgb(226 143 162 / 20%);
+      border-radius: 50%;
+      content: "";
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    main::after {
+      width: min(95vw, 570px);
+      animation-delay: -3.5s;
+    }
+
+    .letter {
+      width: min(100%, 580px);
+      padding: clamp(32px, 7vw, 55px) clamp(22px, 7vw, 56px);
+      border: 1px solid rgb(255 255 255 / 88%);
+      border-radius: 30px;
+      background: rgb(255 255 255 / 78%);
+      box-shadow: 0 24px 80px rgb(150 75 96 / 15%), 0 3px 12px rgb(150 75 96 / 7%);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      animation: arrive 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 20px;
+      color: #bd7183;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    .gift-button {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      margin: 2px auto 20px;
+      padding: 4px 18px 10px;
+      border: 0;
+      border-radius: 20px;
+      background: transparent;
+      color: #a65f73;
+      cursor: pointer;
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .gift-button:focus-visible,
+    .back-link:focus-visible { outline: 3px solid #a74460; outline-offset: 4px; }
+
+    .gift-art {
+      position: relative;
+      display: block;
+      width: 158px;
+      height: 130px;
+      filter: drop-shadow(0 10px 9px rgb(192 102 125 / 16%));
+      transition: transform 220ms ease;
+    }
+
+    .gift-button:hover .gift-art { transform: translateY(-4px) rotate(-2deg); }
+
+    .gift-body {
+      position: absolute;
+      right: 20px;
+      bottom: 3px;
+      left: 20px;
+      height: 79px;
+      overflow: hidden;
+      border: 2px solid #d97891;
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(135deg, #f7a8b8, #e8839a);
+    }
+
+    .gift-lid {
+      position: absolute;
+      z-index: 1;
+      bottom: 76px;
+      left: 10px;
+      width: 138px;
+      height: 23px;
+      border: 2px solid #d97891;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #ffc3ce, #f398aa);
+      transform-origin: 12% 95%;
+      transition: transform 450ms cubic-bezier(.2,.75,.25,1);
+    }
+
+    .gift-ribbon {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(50% - 9px);
+      width: 18px;
+      background: #fff0cf;
+    }
+
+    .gift-bow {
+      position: absolute;
+      z-index: 2;
+      bottom: 96px;
+      left: 54px;
+      width: 25px;
+      height: 19px;
+      border: 5px solid #fff0cf;
+      border-radius: 70% 35% 70% 35%;
+      transform: rotate(25deg);
+    }
+
+    .gift-bow::after {
+      position: absolute;
+      top: -5px;
+      left: 18px;
+      width: 25px;
+      height: 19px;
+      border: 5px solid #fff0cf;
+      border-radius: 35% 70% 35% 70%;
+      content: "";
+      transform: rotate(-50deg);
+    }
+
+    .gift-button[aria-expanded="true"] .gift-lid {
+      transform: translate(-22px, -28px) rotate(-28deg);
+    }
+
+    .gift-reveal {
+      margin: 24px auto 0;
+      padding-top: 23px;
+      border-top: 1px solid #f1dce1;
+      animation: arrive 420ms ease-out both;
+    }
+
+    .gift-reveal[hidden] { display: none; }
+
+    .gift-reveal h2 {
+      margin: 0 0 15px;
+      color: #754454;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      line-height: 1.6;
+    }
+
+    .polaroid-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 2.5vw, 16px);
+      width: min(100%, 480px);
+      margin: 0 auto;
+      padding: 10px 5px 16px;
+    }
+
+    .polaroid {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      align-content: start;
+      padding: 8px 8px 12px;
+      border: 1px solid #f2e8e6;
+      background: #fffefa;
+      box-shadow: 0 8px 20px rgb(117 68 84 / 15%);
+      color: #98717d;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .polaroid:nth-child(1) { transform: rotate(-3deg); }
+    .polaroid:nth-child(2) { transform: translateY(-5px) rotate(1deg); }
+    .polaroid:nth-child(3) { transform: rotate(3deg); }
+    .polaroid:hover { z-index: 1; box-shadow: 0 12px 24px rgb(117 68 84 / 21%); }
+    .polaroid:nth-child(1):hover { transform: rotate(-1deg) translateY(-3px); }
+    .polaroid:nth-child(2):hover { transform: translateY(-8px) rotate(0); }
+    .polaroid:nth-child(3):hover { transform: rotate(1deg) translateY(-3px); }
+    .polaroid:focus-within { outline: 3px solid #a74460; outline-offset: 3px; }
+
+    .polaroid-photo {
+      display: grid;
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff0f3, #f7d4dd);
+      color: #df91a4;
+      cursor: pointer;
+      font-size: clamp(1.6rem, 7vw, 3rem);
+    }
+
+    .polaroid-photo:focus-visible { outline: 3px solid #a74460; outline-offset: 2px; }
+
+    .polaroid-photo img,
+    .polaroid-photo video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .polaroid-photo img { cursor: zoom-in; }
+    .polaroid-photo video { background: #56333f; }
+    .polaroid-caption {
+      display: block;
+      padding-top: 9px;
+      font-size: clamp(.62rem, 2.5vw, .78rem);
+      font-weight: 600;
+    }
+
+    .message {
+      margin: 19px auto 0;
+      max-width: 410px;
+      color: #896976;
+      font-size: clamp(.98rem, 3vw, 1.08rem);
+      line-height: 1.9;
+    }
+
+    .media-viewer {
+      width: min(100vw, 960px);
+      height: min(100dvh, 820px);
+      max-width: none;
+      max-height: 100dvh;
+      margin: auto;
+      padding: 16px;
+      position: relative;
+      border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: 20px;
+      background: #34252d;
+      color: #fff7f8;
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .media-viewer[open] { display: grid; animation: arrive 220ms ease-out both; }
+    .media-viewer::backdrop { background: rgb(35 22 28 / 82%); backdrop-filter: blur(6px); }
+
+    .viewer-close,
+    .viewer-nav {
+      display: grid;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 30%);
+      background: rgb(255 255 255 / 12%);
+      color: white;
+      cursor: pointer;
+    }
+
+    .viewer-close {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      right: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font: inherit;
+      font-size: 1.5rem;
+    }
+
+    .viewer-stage {
+      display: grid;
+      min-height: 0;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      justify-items: center;
+      gap: clamp(8px, 3vw, 24px);
+    }
+
+    .viewer-image,
+    .viewer-video {
+      display: block;
+      max-width: 100%;
+      max-height: calc(100dvh - 64px);
+      object-fit: contain;
+    }
+
+    .viewer-image[hidden],
+    .viewer-video[hidden] { display: none; }
+    .viewer-video { width: 100%; }
+
+    .viewer-nav {
+      width: 44px;
+      height: 52px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 1.6rem;
+    }
+
+    .viewer-nav:disabled { opacity: .35; cursor: default; }
+    .viewer-close:focus-visible,
+    .viewer-nav:focus-visible { outline: 3px solid #ffd4df; outline-offset: 3px; }
+
+    h1 {
+      margin: 0;
+      color: #754454;
+      font-size: clamp(.72rem, 4vw, 2.5rem);
+      font-weight: 650;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 30px;
+      padding: 0 23px;
+      border: 1px solid #edbdc8;
+      border-radius: 999px;
+      color: #a65f73;
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .back-link:hover { transform: translateY(-2px); background: #fff1f4; }
+
+    .continue-link {
+      border-color: transparent;
+      background: linear-gradient(135deg, #e98ca0, #d96d88);
+      box-shadow: 0 9px 20px rgb(217 109 136 / 25%);
+      color: white;
+    }
+
+    .continue-link:hover { background: linear-gradient(135deg, #e98ca0, #d96d88); }
+
+    .heart {
+      position: fixed;
+      top: -45px;
+      color: var(--color);
+      opacity: 0;
+      pointer-events: none;
+      animation: fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes fall {
+      0% { opacity: 0; transform: translateY(-5vh) rotate(-15deg); }
+      12%, 88% { opacity: var(--opacity); }
+      100% { opacity: 0; transform: translate(var(--drift), 110vh) rotate(30deg); }
+    }
+
+    @keyframes breathe { 50% { transform: scale(1.08); opacity: .55; } }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="letter">
+      <p class="eyebrow">A LITTLE SURPRISE FOR YOU</p>
+      <h1>เค้ามีอะไรจะให้เธอดูด้วยย</h1>
+      <button class="gift-button" type="button" aria-expanded="false" aria-controls="gift-reveal">
+        <span class="gift-art" aria-hidden="true">
+          <span class="gift-body"><span class="gift-ribbon"></span></span>
+          <span class="gift-lid"><span class="gift-ribbon"></span></span>
+          <span class="gift-bow"></span>
+        </span>
+        <span class="gift-prompt">กดเพื่อเปิดกล่องของขวัญ</span>
+      </button>
+      <section class="gift-reveal" id="gift-reveal" aria-live="polite" hidden>
+        <h2>วันแรกที่เราได้อยู่ด้วยกัน</h2>
+        <figure>
+          <div class="polaroid-gallery" aria-label="รูปความทรงจำ 3 รูป">
+            <div class="polaroid">
+              <span class="polaroid-photo" tabindex="0" role="button" aria-label="ดูรูปความทรงจำที่ 1">
+                <img src="assets/memory-1.jpg" alt="รูปความทรงจำที่ 1">
+              </span>
+              <span class="polaroid-caption">รูปที่ 1</span>
+            </div>
+            <div class="polaroid">
+              <span class="polaroid-photo" tabindex="0" role="button" aria-label="ดูวิดีโอความทรงจำที่ 2">
+                <video src="assets/820047011.547818.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 2"></video>
+              </span>
+              <span class="polaroid-caption">คลิปที่ 2</span>
+            </div>
+            <div class="polaroid">
+              <span class="polaroid-photo" tabindex="0" role="button" aria-label="ดูวิดีโอความทรงจำที่ 3">
+                <video src="assets/820047011.390957.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 3"></video>
+              </span>
+              <span class="polaroid-caption">คลิปที่ 3</span>
+            </div>
+          </div>
+          <figcaption class="message">
+            วันแรกที่เราเจอกันเราก็ผ่านอะไรกันมาเยอะแต่ย้อนกลับไปก็น่ารักดีเนาะ
+          </figcaption>
+        </figure>
+        <a class="back-link continue-link" href="memories.html" target="_blank" rel="noopener">คลิกเพื่อไปต่อ ♥</a>
+        <p id="media-status" class="message" role="status" aria-live="polite" hidden></p>
+      </section>
+      <a class="back-link" href="index.html">กลับไปหน้าแรก</a>
+    </article>
+  </main>
+  <dialog class="media-viewer" aria-label="รูปและวิดีโอความทรงจำ">
+    <button class="viewer-close" type="button" aria-label="ปิดรูปภาพ">×</button>
+    <div class="viewer-stage">
+      <button class="viewer-nav viewer-previous" type="button" aria-label="ดูรายการก่อนหน้า">‹</button>
+      <img class="viewer-image" alt="" hidden>
+      <video class="viewer-video" autoplay muted loop playsinline hidden></video>
+      <button class="viewer-nav viewer-next" type="button" aria-label="ดูรายการถัดไป">›</button>
+    </div>
+  </dialog>
+  <script>
+    const colors = ["#e98298", "#f0a3b2", "#d87991", "#f4b6c2", "#d991a2"];
+    const giftButton = document.querySelector(".gift-button");
+    const giftReveal = document.querySelector("#gift-reveal");
+    const polaroids = [...document.querySelectorAll(".polaroid")];
+    const mediaStatus = document.querySelector("#media-status");
+    const mediaViewer = document.querySelector(".media-viewer");
+    const viewerImage = mediaViewer.querySelector(".viewer-image");
+    const viewerVideo = mediaViewer.querySelector(".viewer-video");
+    const previousButton = mediaViewer.querySelector(".viewer-previous");
+    const nextButton = mediaViewer.querySelector(".viewer-next");
+    let viewerEntries = [];
+    let viewerPosition = 0;
+
+    giftButton.addEventListener("click", () => {
+      const isOpening = giftButton.getAttribute("aria-expanded") !== "true";
+      giftButton.setAttribute("aria-expanded", String(isOpening));
+      giftReveal.hidden = !isOpening;
+      giftButton.querySelector(".gift-prompt").textContent = isOpening
+        ? "กล่องของขวัญเปิดแล้ว กดเพื่อปิด"
+        : "กดเพื่อเปิดกล่องของขวัญ";
+      polaroids.forEach((polaroid, index) => {
+        const video = polaroid.querySelector("video");
+        if (!video || video.hidden) return;
+        if (isOpening) {
+          playMutedVideo(video, `เบราว์เซอร์นี้ไม่สามารถเล่นวิดีโอช่องที่ ${index + 1} อัตโนมัติได้`);
+        } else {
+          video.pause();
+        }
+      });
+    });
+
+    polaroids.forEach((polaroid, index) => {
+      const previewArea = polaroid.querySelector(".polaroid-photo");
+      const video = polaroid.querySelector("video");
+
+      previewArea.addEventListener("click", () => {
+        openMediaViewer(index);
+      });
+      previewArea.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openMediaViewer(index);
+        }
+      });
+
+      if (video) {
+        video.addEventListener("error", () => {
+          mediaStatus.textContent = `โหลดวิดีโอช่องที่ ${index + 1} ไม่สำเร็จ`;
+          mediaStatus.hidden = false;
+        });
+      }
+
+    });
+
+    function playMutedVideo(video, errorMessage) {
+      const playback = video.play();
+      if (playback) {
+        playback.catch((error) => {
+          if (error.name === "AbortError") return;
+          mediaStatus.textContent = errorMessage;
+          mediaStatus.hidden = false;
+        });
+      }
+    }
+
+    function openMediaViewer(index) {
+      viewerEntries = polaroids.flatMap((polaroid, entryIndex) => {
+        const video = polaroid.querySelector("video");
+        const image = polaroid.querySelector("img");
+        if (video && !video.hidden && video.getAttribute("src")) {
+          return [{ index: entryIndex, type: "video", url: video.src }];
+        }
+        if (image && !image.hidden && image.getAttribute("src")) {
+          return [{ index: entryIndex, type: "image", url: image.src }];
+        }
+        return [];
+      });
+      viewerPosition = viewerEntries.findIndex((entry) => entry.index === index);
+      if (viewerPosition < 0) return;
+      if (!mediaViewer.open) mediaViewer.showModal();
+      polaroids.forEach((polaroid) => {
+        const video = polaroid.querySelector("video");
+        if (video && !video.hidden) video.pause();
+      });
+      renderMediaViewer();
+    }
+
+    function renderMediaViewer() {
+      const entry = viewerEntries[viewerPosition];
+      viewerVideo.pause();
+      viewerVideo.removeAttribute("src");
+      viewerVideo.hidden = true;
+      viewerImage.hidden = true;
+      previousButton.disabled = viewerEntries.length < 2;
+      nextButton.disabled = viewerEntries.length < 2;
+
+      if (entry.type === "video") {
+        viewerVideo.src = entry.url;
+        viewerVideo.hidden = false;
+        viewerVideo.load();
+        playMutedVideo(viewerVideo, "เบราว์เซอร์นี้ไม่สามารถเล่นวิดีโอในหน้าขยายอัตโนมัติได้");
+      } else {
+        viewerImage.src = entry.url;
+        viewerImage.alt = `รูปความทรงจำช่องที่ ${entry.index + 1}`;
+        viewerImage.hidden = false;
+      }
+    }
+
+    previousButton.addEventListener("click", () => {
+      viewerPosition = (viewerPosition - 1 + viewerEntries.length) % viewerEntries.length;
+      renderMediaViewer();
+    });
+
+    nextButton.addEventListener("click", () => {
+      viewerPosition = (viewerPosition + 1) % viewerEntries.length;
+      renderMediaViewer();
+    });
+
+    mediaViewer.querySelector(".viewer-close").addEventListener("click", () => mediaViewer.close());
+    mediaViewer.addEventListener("click", (event) => {
+      if (event.target === mediaViewer) mediaViewer.close();
+    });
+    mediaViewer.addEventListener("close", () => {
+      viewerVideo.pause();
+      viewerVideo.removeAttribute("src");
+      viewerVideo.load();
+      if (!giftReveal.hidden) {
+        polaroids.forEach((polaroid, index) => {
+          const video = polaroid.querySelector("video");
+          if (video && !video.hidden) {
+            playMutedVideo(video, `เบราว์เซอร์นี้ไม่สามารถเล่นวิดีโอช่องที่ ${index + 1} อัตโนมัติได้`);
+          }
+        });
+      }
+    });
+    mediaViewer.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" && viewerEntries.length > 1) previousButton.click();
+      if (event.key === "ArrowRight" && viewerEntries.length > 1) nextButton.click();
+    });
+
+    for (let i = 0; i < 24; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = i % 4 === 0 ? "♡" : "♥";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${13 + Math.random() * 17}px`;
+      heart.style.setProperty("--color", colors[i % colors.length]);
+      heart.style.setProperty("--duration", `${8 + Math.random() * 8}s`);
+      heart.style.setProperty("--delay", `${-Math.random() * 14}s`);
+      heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+      heart.style.setProperty("--opacity", `${.35 + Math.random() * .4}`);
+      document.body.append(heart);
+    }
+  </script>
+</body>
+</html>

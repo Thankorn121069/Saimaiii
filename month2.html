@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>เดือนที่2 ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      font-family: "Mali", "Comic Sans MS", "Leelawadee UI", Tahoma, sans-serif;
+      color: #593642;
+      background: #fff2f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 14% 15%, #ffe0e8 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #ffdce3 0, transparent 35%),
+        linear-gradient(145deg, #fff8f4, #fff0f3 54%, #fff8f1);
+    }
+
+    main {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 28px 18px;
+      isolation: isolate;
+    }
+
+    main::before,
+    main::after {
+      position: absolute;
+      z-index: -1;
+      width: min(75vw, 440px);
+      aspect-ratio: 1;
+      border: 1px solid rgb(226 143 162 / 20%);
+      border-radius: 50%;
+      content: "";
+      animation: breathe 7s ease-in-out infinite;
+    }
+
+    main::after {
+      width: min(95vw, 570px);
+      animation-delay: -3.5s;
+    }
+
+    .letter {
+      width: min(100%, 580px);
+      padding: clamp(32px, 7vw, 55px) clamp(22px, 7vw, 56px);
+      border: 1px solid rgb(255 255 255 / 88%);
+      border-radius: 30px;
+      background: rgb(255 255 255 / 78%);
+      box-shadow: 0 24px 80px rgb(150 75 96 / 15%), 0 3px 12px rgb(150 75 96 / 7%);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      animation: arrive 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #bd7183;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    h1 {
+      margin: 0;
+      color: #754454;
+      font-size: clamp(1.45rem, 6vw, 2.4rem);
+      font-weight: 650;
+      line-height: 1.5;
+    }
+
+    .message {
+      margin: 14px auto 20px;
+      max-width: 410px;
+      color: #896976;
+      font-size: .98rem;
+      line-height: 1.9;
+    }
+
+    .polaroid-gallery {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(8px, 2.5vw, 16px);
+      width: min(100%, 480px);
+      margin: 0 auto;
+      padding: 10px 5px 18px;
+    }
+
+    .polaroid {
+      display: grid;
+      grid-column: span 2;
+      min-width: 0;
+      align-content: start;
+      padding: 8px 8px 12px;
+      border: 1px solid #f2e8e6;
+      background: #fffefa;
+      box-shadow: 0 8px 20px rgb(117 68 84 / 15%);
+      color: #98717d;
+    }
+
+    .polaroid:nth-child(3n + 1) { transform: rotate(-3deg); }
+    .polaroid:nth-child(3n + 2) { transform: translateY(-5px) rotate(1deg); }
+    .polaroid:nth-child(3n) { transform: rotate(3deg); }
+    .polaroid:nth-child(4):nth-last-child(2) { grid-column: 2 / span 2; }
+    .polaroid:nth-child(5):last-child { grid-column: 4 / span 2; }
+
+    .polaroid-photo {
+      position: relative;
+      display: grid;
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fff0f3, #f7d4dd);
+      color: #df91a4;
+    }
+
+    .polaroid-photo img,
+    .polaroid-photo video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .memory-note {
+      display: block;
+      padding: 5px 3px 0;
+      color: #896976;
+      font-size: clamp(.58rem, 2vw, .68rem);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .polaroid-photo svg {
+      width: clamp(30px, 9vw, 44px);
+      height: clamp(30px, 9vw, 44px);
+    }
+
+    .polaroid-caption {
+      display: block;
+      padding-top: 9px;
+      font-size: clamp(.62rem, 2.5vw, .78rem);
+      font-weight: 600;
+    }
+
+    .back-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 20px;
+      padding: 0 23px;
+      border: 1px solid #edbdc8;
+      border-radius: 999px;
+      color: #a65f73;
+      font-size: .92rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+
+    .back-link:hover { transform: translateY(-2px); background: #fff1f4; }
+    .back-link:focus-visible { outline: 3px solid #a74460; outline-offset: 4px; }
+
+    .page-navigation {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .page-navigation .back-link { margin-top: 0; }
+
+    .continue-link {
+      min-height: 52px;
+      padding: 0 25px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e98ca0, #d96d88);
+      box-shadow: 0 9px 20px rgb(217 109 136 / 25%);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .continue-link:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #e98ca0, #d96d88);
+      box-shadow: 0 12px 25px rgb(217 109 136 / 32%);
+    }
+
+    .continue-link:active { transform: translateY(0) scale(.98); }
+    .continue-link:focus-visible { outline: 3px solid #a74460; outline-offset: 4px; }
+    .button-heart { display: block; width: 18px; height: 18px; margin-left: 8px; }
+
+    .heart {
+      position: fixed;
+      top: -45px;
+      color: var(--color);
+      opacity: 0;
+      pointer-events: none;
+      animation: fall var(--duration) linear var(--delay) infinite;
+    }
+
+    @keyframes fall {
+      0% { opacity: 0; transform: translateY(-5vh) rotate(-15deg); }
+      12%, 88% { opacity: var(--opacity); }
+      100% { opacity: 0; transform: translate(var(--drift), 110vh) rotate(30deg); }
+    }
+
+    @keyframes breathe { 50% { transform: scale(1.08); opacity: .55; } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="letter">
+      <p class="eyebrow">MORE LITTLE MEMORIES</p>
+      <h1>เดือนที่2</h1>
+      <p class="message">เดือนที่2แล้วเค้ายังมีเธออยู่</p>
+      <div class="polaroid-gallery" aria-label="รูปและคลิปความทรงจำ 5 ช่อง">
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <img src="assets3/S__16572466.jpg" alt="รูปความทรงจำที่ 1">
+          </div>
+          <span class="polaroid-caption">รูปที่ 1</span>
+          <span class="memory-note">เรานอนด้วยกันบ่อยมากกกก</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <video src="assets3/820047012.389668.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 2"></video>
+          </div>
+          <span class="polaroid-caption">คลิปที่ 2</span>
+          <span class="memory-note">ดูสิตอนนั้นเราไปดูพลุกันด้วย น่ารักเนาะะ</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <video src="assets3/820047010.316982.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 3"></video>
+          </div>
+          <span class="polaroid-caption">คลิปที่ 3</span>
+          <span class="memory-note">หล่อก็ไม่หล่อยังจะมาถ่ายย</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <img src="assets3/S__16572472.jpg" alt="รูปความทรงจำที่ 4">
+          </div>
+          <span class="polaroid-caption">รูปที่ 4</span>
+          <span class="memory-note">หมูแอบถ่ายหมู</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <img src="assets3/S__16572471.jpg" alt="รูปความทรงจำที่ 5">
+          </div>
+          <span class="polaroid-caption">รูปที่ 5</span>
+          <span class="memory-note">เค้าไปหาเธอที่บ้านวันแรก แอบเขินคนที่บ้านเธอมากก</span>
+        </div>
+      </div>
+      <div class="polaroid-gallery" aria-label="รูปและคลิปเพิ่มเติม 3 ช่อง">
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <video src="assets3/820046353.309598.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 6"></video>
+          </div>
+          <span class="polaroid-caption">คลิปที่ 6</span>
+          <span class="memory-note">เรานอนด้วยกันบ่อยมากกกก</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <video src="assets3/820046353.280161.mp4" autoplay muted playsinline loop preload="metadata" aria-label="วิดีโอความทรงจำที่ 7"></video>
+          </div>
+          <span class="polaroid-caption">คลิปที่ 7</span>
+          <span class="memory-note">เรานอนด้วยกันบ่อยมากกกก</span>
+        </div>
+        <div class="polaroid">
+          <div class="polaroid-photo">
+            <img src="assets3/S__16572475.jpg" alt="รูปความทรงจำที่ 8">
+          </div>
+          <span class="polaroid-caption">รูปที่ 8</span>
+          <span class="memory-note">นี่คือรูปแรกที่เธออวดเค้าเค้าดีใจมากๆเลยตอนนั้น</span>
+        </div>
+      </div>
+      <nav class="page-navigation" aria-label="นำทางความทรงจำ">
+        <a class="back-link continue-link" href="final.html" target="_blank" rel="noopener">คลิกเพื่อไปต่อ
+          <svg class="button-heart" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+          </svg>
+        </a>
+        <a class="back-link" href="memories.html">ย้อนกลับไปเดือนที่1</a>
+      </nav>
+    </article>
+  </main>
+  <script>
+    const colors = ["#e98298", "#f0a3b2", "#d87991", "#f4b6c2", "#d991a2"];
+
+    for (let i = 0; i < 20; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      heart.textContent = i % 4 === 0 ? "♡" : "♥";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.fontSize = `${13 + Math.random() * 17}px`;
+      heart.style.setProperty("--color", colors[i % colors.length]);
+      heart.style.setProperty("--duration", `${8 + Math.random() * 8}s`);
+      heart.style.setProperty("--delay", `${-Math.random() * 14}s`);
+      heart.style.setProperty("--drift", `${Math.random() * 100 - 50}px`);
+      heart.style.setProperty("--opacity", `${.35 + Math.random() * .4}`);
+      document.body.append(heart);
+    }
+  </script>
+</body>
+</html>

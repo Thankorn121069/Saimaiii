@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f4">
+  <title>ถึงคนพิเศษของฉัน ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Mali", "Comic Sans MS", "Leelawadee UI", Tahoma, sans-serif;
+      color: #56333f;
+      background: #fff5f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe0e8 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #ffdce3 0, transparent 35%),
+        linear-gradient(145deg, #fff8f4, #fff0f3 54%, #fff8f1);
+    }
+
+    .scene {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      padding: 28px 18px;
+      isolation: isolate;
+    }
+
+    .scene::before,
+    .scene::after {
+      position: absolute;
+      z-index: -1;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgb(226 143 162 / 16%);
+      border-radius: 50%;
+      content: "";
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    .scene::after {
+      width: 420px;
+      height: 420px;
+      animation-delay: -3s;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 510px);
+      padding: clamp(34px, 7vw, 58px) clamp(25px, 7vw, 60px) 42px;
+      border: 1px solid rgb(255 255 255 / 88%);
+      border-radius: 28px;
+      background: rgb(255 255 255 / 76%);
+      box-shadow: 0 24px 80px rgb(150 75 96 / 13%), 0 3px 12px rgb(150 75 96 / 6%);
+      text-align: center;
+      backdrop-filter: blur(14px);
+      animation: arrive 900ms cubic-bezier(.2,.75,.25,1) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 15px;
+      color: #bd7183;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    .heart-seal {
+      display: grid;
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 21px;
+      place-items: center;
+      border: 1px solid #f9d8df;
+      border-radius: 50%;
+      background: #fff5f6;
+      color: #df7890;
+      font-size: 2rem;
+      box-shadow: 0 8px 25px rgb(222 120 144 / 15%);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      color: #754454;
+      font-size: clamp(2rem, 7vw, 2.8rem);
+      font-weight: 650;
+      letter-spacing: -.04em;
+      line-height: 1.35;
+    }
+
+    .message {
+      margin: 17px auto 0;
+      max-width: 340px;
+      color: #896976;
+      font-size: 1rem;
+      line-height: 1.95;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 25px 0;
+      color: #e4a2b0;
+      font-size: .8rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      height: 1px;
+      flex: 1;
+      background: #f1dce1;
+      content: "";
+    }
+
+    .send-heart {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 25px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e98ca0, #d96d88);
+      box-shadow: 0 9px 20px rgb(217 109 136 / 25%);
+      color: white;
+      cursor: pointer;
+      font: inherit;
+      font-size: .95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .send-heart:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgb(217 109 136 / 32%);
+    }
+
+    .send-heart:active { transform: translateY(0) scale(.98); }
+    .send-heart:focus-visible { outline: 3px solid #a74460; outline-offset: 4px; }
+
+    .signature {
+      margin: 22px 0 0;
+      color: #b48a96;
+      font-size: .83rem;
+    }
+
+    .rain, .ambient {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .rain { z-index: 2; }
+    .ambient { z-index: -1; }
+
+    .falling-heart {
+      position: absolute;
+      top: -50px;
+      color: var(--heart-color, #ed9bab);
+      opacity: 0;
+      user-select: none;
+      animation: fall var(--duration, 8s) linear var(--delay, 0s) infinite;
+      filter: drop-shadow(0 3px 5px rgb(186 95 117 / 15%));
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #f4bdc9;
+      opacity: .65;
+      animation: twinkle 3.5s ease-in-out infinite;
+    }
+
+    .burst-heart {
+      position: fixed;
+      z-index: 4;
+      left: var(--x);
+      top: var(--y);
+      color: var(--heart-color);
+      font-size: var(--size);
+      pointer-events: none;
+      animation: burst 1.5s ease-out forwards;
+    }
+
+    @keyframes fall {
+      0% { opacity: 0; transform: translate3d(0, -5vh, 0) rotate(-18deg); }
+      10% { opacity: var(--opacity, .7); }
+      90% { opacity: var(--opacity, .7); }
+      100% { opacity: 0; transform: translate3d(var(--drift, 45px), 110vh, 0) rotate(32deg); }
+    }
+    @keyframes breathe { 50% { transform: scale(1.08); opacity: .55; } }
+    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes twinkle { 50% { opacity: .2; transform: scale(.65); } }
+    @keyframes burst {
+      to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rotate)) scale(.5); }
+    }
+
+    @media (max-width: 480px) {
+      .scene::before { width: 230px; height: 230px; }
+      .scene::after { width: 310px; height: 310px; }
+      .card { border-radius: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="rain" aria-hidden="true"></div>
+  <main class="scene">
+    <article class="card">
+      <p class="eyebrow">A LITTLE NOTE FOR YOU</p>
+      <div class="heart-seal" aria-hidden="true">♡</div>
+      <h1>ส่งถึงคนสำคัญ</h1>
+      <p class="message">
+        ขอบคุณที่เข้ามาเป็นทุกอย่างในชีวิตเค้านะเค้าอยากมีเธอแบบนี้ไปนานๆอยู่กับเค้านานๆนะสายใหม เค้ารักสายใหมที่สุดเลยย
+      </p>
+      <div class="divider" aria-hidden="true">ด้วยรักเสมอ</div>
+      <a class="send-heart" href="surprise.html" target="_blank" rel="noopener">คลิกเพื่อดู</a>
+      <p class="signature">made with love, just for you</p>
+    </article>
+  </main>
+
+  <script>
+    const rain = document.querySelector(".rain");
+    const ambient = document.querySelector(".ambient");
+    const heartColors = ["#e98298", "#f0a3b2", "#d87991", "#f4b6c2", "#d991a2"];
+
+    for (let i = 0; i < 25; i += 1) {
+      const heart = document.createElement("span");
+      heart.className = "falling-heart";
+      heart.textContent = i % 4 === 0 ? "♡" : "♥";
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.setProperty("--duration", `${7 + Math.random() * 9}s`);
+      heart.style.setProperty("--delay", `${-Math.random() * 15}s`);
+      heart.style.setProperty("--drift", `${Math.random() * 120 - 60}px`);
+      heart.style.setProperty("--opacity", `${0.3 + Math.random() * 0.42}`);
+      heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
+      heart.style.fontSize = `${13 + Math.random() * 16}px`;
+      rain.append(heart);
+    }
+
+    for (let i = 0; i < 20; i += 1) {
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.style.left = `${Math.random() * 100}%`;
+      sparkle.style.top = `${Math.random() * 100}%`;
+      sparkle.style.animationDelay = `${-Math.random() * 4}s`;
+      ambient.append(sparkle);
+    }
+
+    document.querySelector(".send-heart").addEventListener("click", (event) => {
+      const bounds = event.currentTarget.getBoundingClientRect();
+      const originX = bounds.left + bounds.width / 2;
+      const originY = bounds.top + bounds.height / 2;
+
+      for (let i = 0; i < 14; i += 1) {
+        const heart = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 14;
+        const distance = 55 + Math.random() * 75;
+        heart.className = "burst-heart";
+        heart.textContent = i % 3 === 0 ? "♡" : "♥";
+        heart.style.setProperty("--x", `${originX}px`);
+        heart.style.setProperty("--y", `${originY}px`);
+        heart.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        heart.style.setProperty("--dy", `${Math.sin(angle) * distance - 35}px`);
+        heart.style.setProperty("--rotate", `${Math.random() * 70 - 35}deg`);
+        heart.style.setProperty("--size", `${16 + Math.random() * 18}px`);
+        heart.style.setProperty("--heart-color", heartColors[i % heartColors.length]);
+        document.body.append(heart);
+        heart.addEventListener("animationend", () => heart.remove(), { once: true });
+      }
+    });
+  </script>
+</body>
+</html>
